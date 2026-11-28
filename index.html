@@ -847,9 +847,22 @@ function openApp(id) {
         // Verwijder listener als overlay sluit
         frame._readyHandler = readyHandler;
       })
-      .catch(e => {
+      .catch(async e => {
         console.warn("Token ophalen mislukt:", e);
-        frame.src = app.url;
+        // Stille verlenging mislukt (bv. sessie verlopen): vraag via popup een nieuw token
+        try {
+          const r = await msalApp.acquireTokenPopup({ scopes: ["Sites.ReadWrite.All"], account });
+          const send = () => frame.contentWindow && frame.contentWindow.postMessage(
+            { type: "MSAL_TOKEN", token: r.accessToken, email: account.username || "" }, "*");
+          frame.onload = send;
+          frame.src = app.url;
+          const h = (ev) => { if (ev.data && ev.data.type === 'APP_READY') send(); };
+          window.addEventListener('message', h);
+          frame._readyHandler = h;
+        } catch (e2) {
+          console.warn("Popup-token mislukt:", e2);
+          frame.src = app.url;
+        }
       });
   } else {
     frame.src = app.url;
