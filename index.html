@@ -813,6 +813,8 @@ function cardHTML(app) {
     </a>`;
 }
 
+function bustCache(u) { return u + (u.includes("?") ? "&" : "?") + "v=" + Date.now(); }
+
 function openApp(id) {
   const app = APPS.find(a => a.id === id);
   if (!app || app.comingSoon) return;
@@ -838,7 +840,7 @@ function openApp(id) {
           }
         };
         frame.onload = sendToken;
-        frame.src = app.url;
+        frame.src = bustCache(app.url);
         // Luister naar APP_READY: iframe vraagt token opnieuw als het te laat klaar was
         const readyHandler = (ev) => {
           if (ev.data && ev.data.type === 'APP_READY') { sendToken(); }
@@ -855,17 +857,17 @@ function openApp(id) {
           const send = () => frame.contentWindow && frame.contentWindow.postMessage(
             { type: "MSAL_TOKEN", token: r.accessToken, email: account.username || "" }, "*");
           frame.onload = send;
-          frame.src = app.url;
+          frame.src = bustCache(app.url);
           const h = (ev) => { if (ev.data && ev.data.type === 'APP_READY') send(); };
           window.addEventListener('message', h);
           frame._readyHandler = h;
         } catch (e2) {
           console.warn("Popup-token mislukt:", e2);
-          frame.src = app.url;
+          frame.src = bustCache(app.url);
         }
       });
   } else {
-    frame.src = app.url;
+    frame.src = bustCache(app.url);
   }
 }
 
