@@ -14,13 +14,13 @@
       --kie-color: #1A6BB5;   /* Het Kiezeltje – blauw */
       --kei-color: #2E8B57;   /* De Kei – groen */
       --mul-color: #C05A1A;   /* 't Mulderke – donker oranje */
-      --base:      #0F1D2E;   /* nacht-blauw basis */
+      --base:      #1B6E3A;   /* KA-groen basis */
       --surface:   #F5F7FA;
       --card-bg:   #FFFFFF;
       --text:      #1C2B3A;
       --muted:     #6B7A8D;
       --border:    #DDE3EC;
-      --accent:    #1A6BB5;
+      --accent:    #1B6E3A;
       --radius:    12px;
       --shadow:    0 2px 12px rgba(15,29,46,.08);
       --shadow-hv: 0 6px 24px rgba(15,29,46,.15);
@@ -42,7 +42,7 @@
       gap: 20px; z-index: 999;
     }
     .loader-logo { font-size: 2rem; font-weight: 700; color: #fff; letter-spacing: -1px; }
-    .loader-logo span { color: var(--kei-color); }
+    .loader-logo span { color: #A8E0BD; }
     .spinner {
       width: 36px; height: 36px;
       border: 3px solid rgba(255,255,255,.2);
@@ -138,6 +138,7 @@
       font-size: .75rem; font-weight: 600; padding: 3px 10px;
       border-radius: 20px; margin-top: 8px;
       text-transform: uppercase; letter-spacing: .04em;
+      border: 1px solid rgba(255,255,255,.3);
     }
 
     /* ── SECTION ── */
@@ -266,7 +267,7 @@
 .help-close:hover{background:rgba(255,255,255,.35)}
 .help-nav{display:flex;border-bottom:2px solid #F0EDE5;flex-shrink:0;overflow-x:auto;background:#FAFAF8}
 .help-tab{padding:11px 16px;font-size:12px;font-weight:600;color:#888;cursor:pointer;border-bottom:2px solid transparent;margin-bottom:-2px;white-space:nowrap;background:none;border-top:none;border-left:none;border-right:none;font-family:inherit;transition:all .15s}
-.help-tab:hover{color:#333}.help-tab.active{color:var(--primary,#1A6B4A);border-bottom-color:var(--primary,#1A6B4A)}
+.help-tab:hover{color:#333}.help-tab.active{color:var(--primary,#1B6E3A);border-bottom-color:var(--primary,#1B6E3A)}
 .help-body{flex:1;min-height:0;overflow-y:scroll;padding:1.4rem}.help-body::-webkit-scrollbar{width:6px}.help-body::-webkit-scrollbar-track{background:#f1f1f1}.help-body::-webkit-scrollbar-thumb{background:#c1c1c1;border-radius:3px}.help-body::-webkit-scrollbar-thumb:hover{background:#a8a8a8}
 .help-section{display:none}.help-section.active{display:block}
 .help-section h3{font-size:15px;font-weight:700;margin:0 0 .6rem;color:#1A1A18}
@@ -942,7 +943,7 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape')closeHelp();
 <!-- HELP DRAWER -->
 <div class="help-overlay" id="helpOverlay" onclick="closeHelp()"></div>
 <div class="help-drawer" id="helpDrawer">
-  <div class="help-hdr" style="background:#0F1D2E">
+  <div class="help-hdr" style="background:#1B6E3A">
     <h2>&#9432; Help &mdash; MijnDigiKAntoor</h2>
     <button class="help-close" onclick="closeHelp()">&#x2715;</button>
   </div>
